@@ -6,8 +6,8 @@ from sklearn.preprocessing import StandardScaler
 MODEL_PATH = "./rms_predictor.h5"
 CSV_PATH = "./dataset_filtered.csv"
 WINDOW_SIZE = 10
-OUTPUT_TFLITE = "rms_model_int8.tflite"
-OUTPUT_HEADER = "rms_model_int8.h"
+OUTPUT_TFLITE = "rms_mpu_model_int8.tflite"
+OUTPUT_HEADER = "rms_mpu_model_int8.h"
 # ==================
 
 # 1️⃣ Load model đã train
@@ -44,25 +44,22 @@ converter.target_spec.supported_ops = [tf.lite.OpsSet.TFLITE_BUILTINS_INT8]
 converter.inference_input_type = tf.int8
 converter.inference_output_type = tf.int8
 
-# 6️⃣ Convert model
 tflite_quant = converter.convert()
 
-# 7️⃣ Lưu file .tflite
 with open(OUTPUT_TFLITE, "wb") as f:
     f.write(tflite_quant)
-print("✅ Saved quantized model:", OUTPUT_TFLITE)
+print("Saved quantized model:", OUTPUT_TFLITE)
 
-# 8️⃣ Chuyển sang file .h để include trong Arduino
 with open(OUTPUT_TFLITE, "rb") as f:
     data_bytes = f.read()
 
 with open(OUTPUT_HEADER, "w") as f:
-    f.write("const unsigned char rms_model_int8_tflite[] = {")
+    f.write("const unsigned char rms_mpu_model_int8_tflite[] = {")
     for i, b in enumerate(data_bytes):
         if i % 12 == 0:
             f.write("\n  ")
         f.write(f"0x{b:02x}, ")
     f.write("\n};\n")
-    f.write(f"const unsigned int rms_model_int8_tflite_len = {len(data_bytes)};\n")
+    f.write(f"const unsigned int rms_mpu_model_int8_tflite_len = {len(data_bytes)};\n")
 
-print("✅ Exported model to header:", OUTPUT_HEADER)
+print("Exported model to header:", OUTPUT_HEADER)

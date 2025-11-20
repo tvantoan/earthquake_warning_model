@@ -68,7 +68,7 @@ np.savez(
     mean_y=scaler_y.mean_,
     scale_y=scaler_y.scale_,
 )
-print("✅ Saved model + scalers.")
+print("Saved model + scalers.")
 
 # 8. Xác định ngưỡng phát hiện rung động
 y_pred_scaled = model.predict(X_train_scaled)
@@ -81,7 +81,7 @@ print("Ngưỡng phát hiện rung động:", threshold)
 # Lưu ngưỡng
 with open("rms_threshold.txt", "w") as f:
     f.write(str(threshold))
-print("✅ Saved threshold.")
+print("Saved threshold.")
 
 # 9. Dự đoán trên tập test và đánh giá
 y_test_pred_scaled = model.predict(X_test_scaled)
